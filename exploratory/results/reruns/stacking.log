@@ -1,0 +1,10 @@
+=== nonlinear GBMs on combined features ===
+lgb_tab                        test_mf=0.4456 priv_mf=0.3887 acc=0.6813
+lgb_tab+dino128                test_mf=0.5030 priv_mf=0.5540 acc=0.7253
+lgb_tab+clip128                test_mf=0.3970 priv_mf=0.3275 acc=0.7033
+lgb_tab+r50_128                test_mf=0.4857 priv_mf=0.5872 acc=0.7143
+lgb_all                        test_mf=0.3873 priv_mf=0.3834 acc=0.7033
+xgb_all                        test_mf=0.3507 priv_mf=0.3834 acc=0.6813
+=== stacking (logistic meta on OOF probs) ===
+stack_logistic  test_mf=0.5285 priv_mf=0.4909 acc=0.6703
+stack_logistic  cv_mf=0.4735 +- 0.0474

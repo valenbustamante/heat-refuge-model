@@ -1,0 +1,85 @@
+{
+  "test_photos": 91,
+  "hard_label": {
+    "majority_baseline": {
+      "macro_f1": 0.2701525054466231,
+      "accuracy": 0.6813186813186813,
+      "ordinal_mae": 0.38461538461538464
+    },
+    "balanced_rf": {
+      "macro_f1": 0.5734574988306331,
+      "accuracy": 0.7472527472527473,
+      "ordinal_mae": 0.25274725274725274,
+      "confusion_matrix": [
+        [
+          58,
+          4,
+          0
+        ],
+        [
+          14,
+          8,
+          1
+        ],
+        [
+          0,
+          4,
+          2
+        ]
+      ],
+      "good_excellent_found": 2,
+      "good_excellent_total": 6
+    },
+    "resnet_distilled": {
+      "macro_f1": 0.5148008911166806,
+      "accuracy": 0.7472527472527473,
+      "ordinal_mae": 0.26373626373626374,
+      "confusion_matrix": [
+        [
+          58,
+          4,
+          0
+        ],
+        [
+          12,
+          9,
+          2
+        ],
+        [
+          1,
+          4,
+          1
+        ]
+      ],
+      "good_excellent_found": 1,
+      "good_excellent_total": 6
+    }
+  },
+  "soft_label": {
+    "constant_baseline": {
+      "js_divergence": 0.149201420120453,
+      "cross_entropy": 0.9009911008211332,
+      "entropy_mae": 0.37110052239862634,
+      "entropy_spearman": null,
+      "mse": 0.059070173653506974
+    },
+    "soft_visual": {
+      "js_divergence": 0.11356863373808107,
+      "cross_entropy": 0.8330229609275115,
+      "entropy_mae": 0.30795493369446914,
+      "entropy_spearman": 0.3985072025972312,
+      "mse": 0.04419411325316903
+    },
+    "soft_spatial": {
+      "js_divergence": 0.126553036151484,
+      "cross_entropy": 1.0133828111262277,
+      "entropy_mae": 0.2700202893090232,
+      "entropy_spearman": 0.49523415647167557,
+      "mse": 0.04995423248082123
+    }
+  },
+  "prediction_time": {
+    "measurements_ms": 34.2,
+    "photo_ms_cpu": 95.0
+  }
+}

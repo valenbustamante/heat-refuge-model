@@ -1,0 +1,62 @@
+{
+  "preferred_image_track": "resnet_color",
+  "tracks": {
+    "resnet_center": {
+      "views": [
+        "r50"
+      ],
+      "kernel": "rbf",
+      "alpha": 0.3,
+      "soft_mix": 0.0,
+      "class_weight_power": 1.0,
+      "image_weight": 1.0
+    },
+    "resnet_spatial": {
+      "views": [
+        "layout",
+        "texture"
+      ],
+      "kernel": "cosine",
+      "alpha": 3.0,
+      "soft_mix": 0.0,
+      "class_weight_power": 1.0,
+      "image_weight": 1.0
+    },
+    "image_multiencoder": {
+      "views": [
+        "clip",
+        "dino",
+        "layout",
+        "texture"
+      ],
+      "kernel": "cosine",
+      "alpha": 3.0,
+      "soft_mix": 0.35,
+      "class_weight_power": 1.0,
+      "image_weight": 1.0
+    },
+    "resnet_color": {
+      "views": [
+        "full",
+        "appearance"
+      ],
+      "kernel": "cosine",
+      "alpha": 0.3,
+      "soft_mix": 0.0,
+      "class_weight_power": 0.5,
+      "image_weight": 1.0
+    },
+    "hybrid_resnet_rf": {
+      "views": [
+        "layout",
+        "texture",
+        "appearance"
+      ],
+      "kernel": "cosine",
+      "alpha": 0.3,
+      "soft_mix": 0.0,
+      "class_weight_power": 1.0,
+      "image_weight": 0.75
+    }
+  }
+}

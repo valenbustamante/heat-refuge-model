@@ -1,0 +1,10 @@
+feature_set,js_divergence
+hog,0.3651697729857484
+rgb_histogram,0.37321091863851613
+hog_rgb_histogram,0.5153978459421817
+raw_rgb_pca,0.41022541447606164
+hog_rgb_raw_pca,0.5089190527624744
+visual_fractions,0.2717743053587898
+hog_rgb_visual_fractions,0.4134176136402339
+raw_rgb_pca_visual_fractions,0.36063913702416733
+hog_rgb_raw_pca_visual_fractions,0.3826842605292796

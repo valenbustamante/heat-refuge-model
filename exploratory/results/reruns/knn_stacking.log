@@ -1,0 +1,28 @@
+=== k-NN on embeddings (cosine) ===
+knn_dino_k 1  test_mf=0.3958 priv_mf=0.4543 acc=0.5604
+knn_dino_k 3  test_mf=0.3369 priv_mf=0.3647 acc=0.6154
+knn_dino_k 5  test_mf=0.3719 priv_mf=0.4204 acc=0.6703
+knn_dino_k10  test_mf=0.3465 priv_mf=0.3862 acc=0.6703
+knn_dino_k20  test_mf=0.2896 priv_mf=0.3143 acc=0.6593
+knn_clipB_k 1  test_mf=0.3965 priv_mf=0.4208 acc=0.5714
+knn_clipB_k 3  test_mf=0.4856 priv_mf=0.5343 acc=0.7143
+knn_clipB_k 5  test_mf=0.4002 priv_mf=0.3407 acc=0.7033
+knn_clipB_k10  test_mf=0.3519 priv_mf=0.3482 acc=0.6813
+knn_clipB_k20  test_mf=0.3361 priv_mf=0.3990 acc=0.6813
+knn_clipL_k 1  test_mf=0.4180 priv_mf=0.4588 acc=0.5824
+knn_clipL_k 3  test_mf=0.3304 priv_mf=0.3161 acc=0.5714
+knn_clipL_k 5  test_mf=0.3216 priv_mf=0.2670 acc=0.6154
+knn_clipL_k10  test_mf=0.3172 priv_mf=0.3082 acc=0.6374
+knn_clipL_k20  test_mf=0.3507 priv_mf=0.4126 acc=0.7143
+knn_r50_k 1  test_mf=0.4949 priv_mf=0.5301 acc=0.6484
+knn_r50_k 3  test_mf=0.3590 priv_mf=0.3778 acc=0.6264
+knn_r50_k 5  test_mf=0.3374 priv_mf=0.3093 acc=0.6374
+knn_r50_k10  test_mf=0.3714 priv_mf=0.3592 acc=0.6923
+knn_r50_k20  test_mf=0.3224 priv_mf=0.2684 acc=0.6923
+=== nearest centroid (cosine) ===
+nc_dino  test_mf=0.3250 priv_mf=0.3504 acc=0.4945
+nc_clipB  test_mf=0.4495 priv_mf=0.5344 acc=0.5934
+=== GBM stacking meta ===
+stack_lgbm   test_mf=0.4092 priv_mf=0.3896 cv_mf=0.4597
+stack_logreg test_mf=0.5286 priv_mf=0.5626 cv_mf=0.4431
+stack_rf     test_mf=0.4481 priv_mf=0.4570 cv_mf=0.4957

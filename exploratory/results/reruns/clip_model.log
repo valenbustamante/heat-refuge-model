@@ -1,0 +1,9 @@
+DEVICE: cuda
+===== openai/clip-vit-base-patch32 =====
+zero-shot      test_mf=0.3765 priv_mf=0.4775 acc=0.4615
+linear probe   test_mf=0.4762 priv_mf=0.4599 acc=0.6593
+linear probe   cv_mf=0.4758 +- 0.0916
+===== openai/clip-vit-large-patch14 =====
+zero-shot      test_mf=0.3789 priv_mf=0.4154 acc=0.4615
+linear probe   test_mf=0.4110 priv_mf=0.5066 acc=0.5824
+linear probe   cv_mf=0.4411 +- 0.0821

@@ -1,0 +1,11 @@
+feature_set,js_divergence
+constant_training_distribution,0.2370885230987383
+hog,0.31847804418521414
+rgb_histogram,0.22603706991146033
+hog_rgb_histogram,0.3297704383153122
+raw_rgb_pca,0.22613335813977456
+hog_rgb_raw_pca,0.3181507440033107
+visual_fractions,0.20869947752586585
+hog_rgb_visual_fractions,0.32146399895642164
+raw_rgb_pca_visual_fractions,0.21662472223804355
+hog_rgb_raw_pca_visual_fractions,0.30439104136856104

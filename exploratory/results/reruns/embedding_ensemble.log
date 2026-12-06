@@ -1,0 +1,9 @@
+=== individual ===
+rf_tab     test_mf=0.5799 priv_mf=0.6414 oof_mf=0.3817
+lr_dino    test_mf=0.4019 priv_mf=0.4022 oof_mf=0.4450
+lr_r50     test_mf=0.5048 priv_mf=0.5604 oof_mf=0.4344
+=== ensembles (equal weight proba average) ===
+rf_tab+lr_dino               test_mf=0.4223 priv_mf=0.4140 oof_mf=0.4475
+rf_tab+lr_r50                test_mf=0.5158 priv_mf=0.5729 oof_mf=0.4615
+lr_dino+lr_r50               test_mf=0.4286 priv_mf=0.5238 oof_mf=0.4657
+rf_tab+lr_dino+lr_r50        test_mf=0.4651 priv_mf=0.5474 oof_mf=0.4183

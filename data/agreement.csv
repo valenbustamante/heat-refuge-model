@@ -1,0 +1,4 @@
+metric,five_categories,three_classes
+Ordinal Krippendorff Alpha,0.3040975881777247,0.2506545151501609
+Fleiss Kappa (Nominal),0.1034794554507697,0.161640640964639
+Pairwise Exact Agreement (%),34.855875831485584,55.78713968957872

@@ -1,0 +1,15 @@
+=== CV macro-F1 (5x3, train+val 360) ===
+rf_tab               cv=0.4021 +- 0.0330  test_mf=0.5799  priv_mf=0.6414  acc=0.7582
+lr_dino128           cv=0.4582 +- 0.0657  test_mf=0.4019  priv_mf=0.4022  acc=0.6593
+lr_dino128_tab       cv=0.4582 +- 0.0657  test_mf=0.4019  priv_mf=0.4022  acc=0.6593
+mlp_dino128_tab      cv=0.4525 +- 0.0738  test_mf=0.4504  priv_mf=0.4646  acc=0.7253
+lr_r50_128_tab       cv=0.4450 +- 0.0542  test_mf=0.5048  priv_mf=0.5604  acc=0.6593
+lr_dinor50_128_tab   cv=0.4599 +- 0.0568  test_mf=0.4989  priv_mf=0.4584  acc=0.7033
+=== sorted by test macro-F1 ===
+             model    cv_mf      std  test_mf  priv_mf      acc
+            rf_tab 0.402075 0.032966 0.579857 0.641414 0.758242
+    lr_r50_128_tab 0.445032 0.054222 0.504754 0.560404 0.659341
+lr_dinor50_128_tab 0.459865 0.056783 0.498918 0.458411 0.703297
+   mlp_dino128_tab 0.452461 0.073785 0.450441 0.464646 0.725275
+        lr_dino128 0.458156 0.065725 0.401853 0.402151 0.659341
+    lr_dino128_tab 0.458156 0.065725 0.401853 0.402151 0.659341

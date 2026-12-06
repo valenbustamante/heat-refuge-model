@@ -1,0 +1,12 @@
+{
+  "views": [
+    "layout",
+    "texture",
+    "appearance"
+  ],
+  "kernel": "cosine",
+  "alpha": 0.5,
+  "vote_mix": 0.5,
+  "balance": 1.0,
+  "teacher_mix": 0.65
+}
