@@ -6,8 +6,7 @@ This repository holds the dataset, the four trained models and the code that
 produced them for **Heat Refuge Lab**: a study of how suitable urban places
 *look* as refuges from extreme heat, judged only from street-level photos.
 
-- The web app and the user guide are in the companion repository
-  **heat-refuge-web**.
+- The web app and the user guide: [heat-refuge-web](https://github.com/valenbustamante/heat-refuge-web).
 - Dataset documentation: [DATASET_CARD.md](DATASET_CARD.md)
 - Model documentation: [MODEL_CARD.md](MODEL_CARD.md)
 - Every model family we tried, with results: [exploratory/README.md](exploratory/README.md)
