@@ -1,0 +1,5 @@
+DEVICE: cuda
+[resnet50] seed=42 val_mf=0.4423 test_mf=0.3504 (noTTA=0.3559) priv_mf=0.3558 acc=0.6813
+[resnet50] seed=304 val_mf=0.7089 test_mf=0.5004 (noTTA=0.4770) priv_mf=0.6061 acc=0.6923
+[resnet18] seed=42 val_mf=0.6510 test_mf=0.5034 (noTTA=0.5903) priv_mf=0.6127 acc=0.6923
+[resnet18] seed=304 val_mf=0.5559 test_mf=0.3504 (noTTA=0.3605) priv_mf=0.3815 acc=0.6813

@@ -39,7 +39,7 @@ deployed models and their clean training code are in the main package
 | 5 | Embedding ensembles, gradient boosting and stacking | Logistic stack of forest + embeddings | 0.529 | 0.670 | not adopted |
 | 6 | k-NN / nearest centroid on embeddings | k-NN on ResNet50, k = 1 | 0.495 | 0.648 | not adopted |
 | 7 | CLIP zero-shot and linear probe | CLIP ViT-B/32 linear probe | 0.476 | 0.659 | not adopted |
-| 8 | Fine-tuned CNN / ViT backbones | ResNet18, one seed | 0.380–0.597 | | not adopted (unstable across seeds) |
+| 8 | Fine-tuned CNN / ViT backbones | CLIP ViT-B/32 (seed 42) | 0.507 | 0.648 | not adopted (unstable across seeds) |
 | 9 | Kernel ridge heads on frozen ResNet50 (image search) | Spatial ResNet50 | 0.533 | 0.725 | compared |
 | 10 | Distilled ResNet50 (forest as teacher) | **Distilled ResNet50** | 0.515 | **0.747** | **deployed** (photos) |
 | 11 | Soft-label regressors | **Soft visual Ridge** (JS 0.114) | — | — | **deployed** (both soft models) |
@@ -241,19 +241,25 @@ logs: `results/reruns/finetune_*.log`
 Each run fine-tunes on the 292 training photos, picks the epoch with the best
 validation macro-F1, and reports the test split.
 
-Results recorded during the project (`project/IMAGE_MODEL_EXPERIMENTS.md` in the
-original project), test split:
+Re-run results (`results/reruns/finetune_*.log`). “Flip” means the test
+prediction averages the photo and its mirror image.
 
-| Run | Test macro-F1 |
-| --- | ---: |
-| ResNet18 fine-tuned, seed 42, no flip averaging at test time | 0.597 |
-| ResNet18 fine-tuned, seed 42, with flip averaging | 0.503 |
-| ResNet18 fine-tuned, seed 304, no flip averaging | 0.380 |
+| Backbone | Seed | Best validation macro-F1 | Test macro-F1 | Test macro-F1 without flip | Private macro-F1 | Test accuracy |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ResNet18 | 42 | 0.651 | 0.503 | **0.590** | **0.613** | 0.692 |
+| ResNet18 | 304 | 0.556 | 0.350 | 0.361 | 0.382 | 0.681 |
+| ResNet50 | 42 | 0.442 | 0.350 | 0.356 | 0.356 | 0.681 |
+| ResNet50 | 304 | 0.709 | 0.500 | 0.477 | 0.606 | 0.692 |
+| CLIP ViT-B/32 | 42 | 0.591 | **0.507** | — | 0.589 | 0.648 |
+| CLIP ViT-B/32 | 304 | 0.686 | 0.465 | — | 0.576 | 0.670 |
+| DINOv2 | 42 | 0.164 | 0.177 | — | 0.168 | 0.231 |
+| DINOv2 | 304 | 0.037 | 0.041 | — | 0.041 | 0.066 |
 
-The same recipe ranged from 0.380 to 0.597 depending on the seed and test-time
-averaging, so it was not adopted. A full re-run of all three fine-tuning
-scripts (ResNet50/ResNet18, CLIP, DINOv2; two seeds each) is being added to
-`results/reruns/`.
+The original project run of ResNet18 (seed 42, no flip) recorded 0.597, in line
+with the 0.590 above. Results swing widely with the random seed (ResNet18:
+0.350–0.590; ResNet50: 0.350–0.500), and DINOv2 fine-tuning collapsed in both
+runs, ending up predicting the rarest class (Good/Excellent) for most photos.
+With only 292 training photos, fine-tuning was not adopted.
 
 ## 9. Kernel ridge heads on frozen ResNet50 (image search)
 

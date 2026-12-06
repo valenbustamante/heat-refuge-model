@@ -1,0 +1,5 @@
+Using cache found in C:\Users\valen/.cache\torch\hub\facebookresearch_dinov2_main
+Using cache found in C:\Users\valen/.cache\torch\hub\facebookresearch_dinov2_main
+DEVICE: cuda
+[dinov2-ft] seed=42 unfreeze=4 val_mf=0.1641 test_mf=0.1766 priv_mf=0.1684 acc=0.2308
+[dinov2-ft] seed=304 unfreeze=4 val_mf=0.0370 test_mf=0.0412 priv_mf=0.0408 acc=0.0659

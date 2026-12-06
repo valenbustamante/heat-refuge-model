@@ -1,0 +1,3 @@
+DEVICE: cuda
+[clip-ft] seed=42 unfreeze=3 val_mf=0.5908 test_mf=0.5068 priv_mf=0.5892 acc=0.6484
+[clip-ft] seed=304 unfreeze=3 val_mf=0.6858 test_mf=0.4648 priv_mf=0.5763 acc=0.6703
