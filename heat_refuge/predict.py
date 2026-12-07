@@ -4,10 +4,13 @@ Two input pathways, each with a hard-label and a soft-label model:
 
 * photo         – any photo → frozen ResNet50 → Distilled ResNet50 (one class)
                                               + Soft spatial Ridge (vote shares)
-* measurements  – the 12 visual fractions of a dataset photo → Balanced random forest
+* measurements  – the 12 visual fractions → Balanced random forest
                                               + Soft visual Ridge
+  They are saved for dataset photos; for any other photo, --measure first computes
+  them with UperNet-ConvNeXt segmentation (heat_refuge/measure.py).
 
     python -m heat_refuge.predict path/to/photo.jpg
+    python -m heat_refuge.predict --measure path/to/photo.jpg
     python -m heat_refuge.predict --image-id 1NUxCjoNOPQRaucklRHtSCfejnvTHQTaB
 """
 import argparse
@@ -33,6 +36,7 @@ class HeatRefugePredictor:
         self.soft_spatial = joblib.load(Path(models_dir) / 'soft_spatial.joblib')
         self.device = device
         self._encoder = None
+        self._segmenter = None
 
     @property
     def encoder(self):
@@ -40,6 +44,13 @@ class HeatRefugePredictor:
             from .encoder import SpatialResNet  # imports torch only when photos are used
             self._encoder = SpatialResNet(self.device)
         return self._encoder
+
+    @property
+    def segmenter(self):
+        if self._segmenter is None:
+            from .measure import Segmenter  # imports torch and transformers only when used
+            self._segmenter = Segmenter(self.device)
+        return self._segmenter
 
     def photo_arrays(self, blocks):
         """Raw outputs for ResNet50 feature blocks: (hard ridge scores, soft distribution)."""
@@ -67,6 +78,12 @@ class HeatRefugePredictor:
             with Image.open(image) as opened:
                 image = ImageOps.exif_transpose(opened).convert('RGB')
         return self.from_blocks(self.encoder.encode([image]))[0]
+
+    def measure_photo(self, image):
+        """Predict from one PIL image or image path via its 12 measurements (segmentation → forest)."""
+        from .measure import to_json
+        values = self.segmenter.measure([image])[0]
+        return {'measurements': to_json(values), **self.from_measurements(values)[0]}
 
     def from_measurements(self, values):
         """Predict from a dict (or DataFrame) with the 12 visual fractions; missing values are imputed."""
@@ -97,11 +114,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('photo', nargs='?', type=Path, help='a JPG, PNG or WebP street-level photo')
     parser.add_argument('--image-id', help='use the saved 12 measurements of a dataset photo')
+    parser.add_argument('--measure', action='store_true',
+                        help='measure the photo (segmentation) and use the random forest pathway')
     args = parser.parse_args()
     if bool(args.photo) == bool(args.image_id):
         parser.error('give either a photo path or --image-id')
+    if args.measure and not args.photo:
+        parser.error('--measure needs a photo path')
     model = HeatRefugePredictor()
-    if args.photo:
+    if args.measure:
+        result = {'pathway': 'photo_measurements', **model.measure_photo(args.photo)}
+    elif args.photo:
         result = {'pathway': 'photo', **model.from_photo(args.photo)}
     else:
         from .data import load_split
