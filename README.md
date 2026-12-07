@@ -29,7 +29,7 @@ target:
 
 | Pathway | Input | Hard-label model | Soft-label model |
 | --- | --- | --- | --- |
-| Measurements | 12 visual fractions per photo | Balanced random forest | Soft visual Ridge |
+| Measurements | 12 visual fractions per photo (saved, or measured by segmentation) | Balanced random forest | Soft visual Ridge |
 | Photo | the image, through a frozen ResNet50 | Distilled ResNet50 head | Soft spatial Ridge |
 
 The balanced random forest reuses the approach of our classmate **Mohammad
@@ -63,6 +63,16 @@ For a dataset photo, the measurement pathway uses its saved 12 fractions:
 python -m heat_refuge.predict --image-id 1NUxCjoNOPQRaucklRHtSCfejnvTHQTaB
 ```
 
+For any other photo, `--measure` first computes the 12 fractions with
+UperNet-ConvNeXt segmentation (~0.3 GB download on first use, a few seconds per
+photo on a CPU), then runs the measurement pathway. The output also lists the
+measurements:
+
+```bash
+python -m heat_refuge.predict --measure path/to/street_photo.jpg
+python -m heat_refuge.measure photo1.jpg photo2.jpg   # just the 12 values
+```
+
 From Python:
 
 ```python
@@ -70,6 +80,7 @@ from heat_refuge.predict import HeatRefugePredictor
 
 model = HeatRefugePredictor()
 model.from_photo('street.jpg')
+model.measure_photo('street.jpg')   # segmentation → 12 fractions → forest
 model.from_measurements({'frac_tree': 0.31, 'frac_open_sky': 0.05, 'frac_street': 0.03})
 ```
 
@@ -94,6 +105,7 @@ All commands run from the repository root. Each one rewrites files in `models/`.
 | Retrain the distilled ResNet50 head (add `--cv` for the nested CV) | `python -m heat_refuge.train_distilled` | ~10 s (minutes with `--cv`) |
 | Download the 451 photos into `images/` | `python -m heat_refuge.download_images` | a few minutes |
 | Re-encode the photos with ResNet50 | `python -m heat_refuge.extract_features` | a few minutes |
+| Check the segmentation reproduces the saved measurements | `python -m heat_refuge.check_measure` | ~1 min |
 | Export the website data | `python -m heat_refuge.export_web --out ../heat-refuge-web/static` | ~20 s |
 
 Retraining from this repository reproduces the saved models exactly: identical
@@ -131,6 +143,8 @@ heat_refuge/                 Python package
   config.py                  paths, class names, the 12 feature names
   data.py                    loading splits, ratings and cached features; ground-truth rule
   encoder.py                 frozen ResNet50 feature extractor
+  measure.py                 photo → the 12 visual fractions (UperNet-ConvNeXt segmentation)
+  check_measure.py           re-measures dataset photos and compares with the saved values
   heads.py                   random forest, kernel ridge head and shared helpers
   metrics.py                 macro-F1, accuracy, Jensen–Shannon divergence and friends
   predict.py                 HeatRefugePredictor + command line
@@ -168,6 +182,8 @@ Photos are not stored here: each one keeps its own licence (see
   Commons, KartaView or Panoramax, listed per photo in `data/images.csv`.
 - **ResNet50 weights:** downloaded from torchvision (BSD-3-Clause), trained on
   ImageNet.
+- **UperNet-ConvNeXt weights:** `openmmlab/upernet-convnext-small` from Hugging
+  Face (MIT), trained on ADE20K.
 
 ## Credits
 

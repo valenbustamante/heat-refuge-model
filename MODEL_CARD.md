@@ -28,7 +28,7 @@ each pathway has one model per learning target.
   used for heat-safety or emergency decisions, or to rank real places for
   public-health purposes.
 - **Input:** a daytime, outdoor, street-level photo (photo pathway), or the 12
-  visual fractions of a dataset photo (measurement pathway).
+  visual fractions of a photo (measurement pathway).
 
 ## How each model works
 
@@ -37,9 +37,16 @@ each pathway has one model per learning target.
 **Input:** 12 values between 0 and 1 per photo: the share of the image covered
 by tree canopy, other vegetation, open sky, street, sidewalk, buildings,
 vehicles, street furniture, shade structures and water, plus a blue-sky score
-and a ground-shadow score. These were computed for the dataset photos before
-modelling. No live extractor ships with the project, so this pathway works for
-dataset photos (or values supplied by the user).
+and a ground-shadow score. They are saved for the dataset photos. For a new
+photo, `heat_refuge/measure.py` computes them with UperNet-ConvNeXt semantic
+segmentation (ADE20K classes, `openmmlab/upernet-convnext-small` at 576 px),
+the same extractor that produced the dataset values. Re-measuring all 442
+downloadable dataset photos with it gives the same forest label as the saved
+values for 100% of them when measured from the original collected files, and
+99.1% when measured from photos fetched by `download_images` (those are not
+byte-identical: the collection step re-saved each photo at 1280 px). Values from
+the original files differ by at most 0.004 for 99% of measurements
+(`python -m heat_refuge.check_measure`).
 
 - **Balanced random forest (hard label).** Median imputation for missing values,
   then `RandomForestClassifier(n_estimators=300, min_samples_leaf=3,
@@ -147,8 +154,9 @@ Final private leaderboard of the Phase 2b Kaggle competition (macro-F1 on the
 
 **Why these two.** The balanced random forest has the best macro-F1 on both the
 full test split and the private leaderboard. It is tiny, free and fast on a CPU,
-but it needs the 12 measurements, which exist only for dataset photos. To let
-people try their own photos, the system adds the distilled ResNet50 head. It
+but it needs the 12 measurements, which for a new photo means running a
+segmentation model first. To offer a lighter path for people's own photos, the
+system adds the distilled ResNet50 head. It
 learns from the forest during training but needs only the pixels at prediction
 time. It was the strongest of the image-feature models we compared by
 cross-validation on the development photos, it matches the forest's accuracy
@@ -173,11 +181,15 @@ speed.
   plazas and parks from 33 cities (Wikimedia Commons, KartaView, Panoramax).
   Indoor, aerial, night-time or heavily edited photos are outside what the
   models learned.
-- **The measurement pathway needs the 12 fractions.** They exist for the
-  dataset photos; no extractor for new photos is included.
+- **The measurement pathway needs the 12 fractions.** For a new photo they come
+  from a segmentation model, which needs `transformers` and a ~0.3 GB download,
+  and its errors (thin shadows missed, backlit white skies read as overcast)
+  carry into the forest's input.
 
 ## Credits
 
 - Balanced random forest: **Mohammad Hassan**, Phase 2b competition entry.
 - Frozen ResNet50 (ImageNet weights): torchvision.
+- Measurement extractor: UperNet-ConvNeXt (ADE20K) via Hugging Face
+  `transformers`, ported from the team's image-tagging pipeline.
 - Libraries: scikit-learn, PyTorch / torchvision, NumPy, SciPy, pandas.

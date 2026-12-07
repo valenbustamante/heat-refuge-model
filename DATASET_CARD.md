@@ -29,7 +29,8 @@ label) and predicting how the five ratings are spread (soft label).
   other vegetation, open sky, street, sidewalk, buildings, vehicles, street
   furniture, shade structures and water, plus a blue-sky score and a
   ground-shadow score. `sky_blue` and `ground_shadow` are missing for some
-  photos.
+  photos. They come from UperNet-ConvNeXt semantic segmentation (ADE20K
+  classes); `heat_refuge/measure.py` reproduces them.
 
 ## Annotation
 
@@ -147,5 +148,6 @@ Photos are downloaded from their sources with
   to learn from.
 - City, source platform, season and selection are confounded; the dataset does
   not support causal or climate claims.
-- The 12 measurements are provided values; the tool that produced them is not
-  part of this release.
+- The 12 measurements come from an automatic segmentation model, not from
+  people; segmentation errors (e.g. thin shadows, backlit white skies) carry
+  into them.

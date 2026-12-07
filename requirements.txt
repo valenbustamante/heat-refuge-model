@@ -9,3 +9,5 @@ Pillow==11.2.1
 certifi==2025.04.26
 torch==2.11.0
 torchvision==0.26.0
+# Only for measuring new photos (heat_refuge/measure.py).
+transformers==5.27.0
