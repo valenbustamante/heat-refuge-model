@@ -1,4 +1,4 @@
-# Model Card — Heat Refuge Lab
+# Model Card — Heat Refuge Project
 
 Four small models predict how suitable an urban place **looks** as a refuge
 from extreme heat, from a street-level photo. They come in two pathways, and
@@ -78,6 +78,8 @@ and brightness histograms (`appearance`).
 
 The soft models are trained separately. Their distribution is **not** the hard
 models' confidence, and the two outputs can point to different classes.
+
+**In the web app** ([heat-refuge-web](https://github.com/valenbustamante/heat-refuge-web)) the expected split always comes from Soft visual Ridge, the soft model with the lower JS divergence, so a photo gets the same split in both pathways; uploaded photos are measured by segmentation first. Only the single class depends on the pathway. Soft spatial Ridge is still trained and evaluated here, and `heat_refuge.predict` uses it for photos.
 
 ### Output and confidence
 

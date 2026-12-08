@@ -42,7 +42,7 @@ deployed models and their clean training code are in the main package
 | 8 | Fine-tuned CNN / ViT backbones | CLIP ViT-B/32 (seed 42) | 0.507 | 0.648 | not adopted (unstable across seeds) |
 | 9 | Kernel ridge heads on frozen ResNet50 (image search) | Spatial ResNet50 | 0.533 | 0.725 | compared |
 | 10 | Distilled ResNet50 (forest as teacher) | **Distilled ResNet50** | 0.515 | **0.747** | **deployed** (photos) |
-| 11 | Soft-label regressors | **Soft visual Ridge** (JS 0.114) | — | — | **deployed** (both soft models) |
+| 11 | Soft-label regressors | **Soft visual Ridge** (JS 0.114) | — | — | **deployed** (the web app's only split model; Soft spatial Ridge kept for comparison) |
 | 12 | LLM pilot (ChatGPT) | 3-class hard choice, 13 test photos | 0.233 | 0.538 | not adopted |
 
 ---
@@ -311,8 +311,8 @@ Notebook: `notebooks/modeling.ipynb` (first round) · final code:
 | Constant training distribution | none | 0.149 | 0.901 | 0.371 | — |
 | Ridge (Phase 2a) | raw RGB PCA + fractions | 0.116 | 0.861 | 0.302 | 0.481 |
 | Soft MLP (Phase 2a) | fractions | 0.171 | 1.729 | 0.341 | 0.134 |
-| **Soft visual Ridge** (deployed) | 12 fractions | **0.114** | **0.833** | 0.308 | 0.399 |
-| **Soft spatial Ridge** (deployed) | ResNet50 layout + texture | 0.127 | 1.013 | **0.270** | **0.495** |
+| **Soft visual Ridge** (deployed, both pathways) | 12 fractions | **0.114** | **0.833** | 0.308 | 0.399 |
+| **Soft spatial Ridge** (not used by the web app) | ResNet50 layout + texture | 0.127 | 1.013 | **0.270** | **0.495** |
 
 Validation JS by feature set for the Phase 2a Ridge
 (`feature_ablation_soft_validation.csv`): HOG 0.184, RGB histogram 0.118, raw
@@ -344,5 +344,7 @@ It needs a paid API and takes seconds per photo, so it was not pursued.
 - **Distilled ResNet50:** the best cross-validated photo-only model (0.511). It
   matches the forest's test accuracy, needs only the photo, and learned from the
   forest during training.
-- **Soft visual and soft spatial Ridge:** the lowest JS divergence (0.114) and
-  the best disagreement ranking (0.495) respectively, one per input pathway.
+- **Soft visual Ridge:** the lowest JS divergence (0.114). The web app uses it
+  for the split in both pathways, so a photo gets one split whichever pathway is
+  chosen. Soft spatial Ridge has the best disagreement ranking (0.495) and is
+  kept for comparison and for `heat_refuge.predict`, but the web app does not use it.
