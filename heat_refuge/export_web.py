@@ -1,4 +1,4 @@
-"""Export the data the Heat Refuge Lab website shows (site.json + resized photos).
+"""Export the data the Heat Refuge Project website shows (site.json + resized photos).
 
 Needs the photos in images/ (python -m heat_refuge.download_images) and
 models/metrics.json (python -m heat_refuge.evaluate).

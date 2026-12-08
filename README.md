@@ -1,9 +1,9 @@
-# Heat Refuge Lab — data, models and training code
+# Heat Refuge Project — data, models and training code
 
 **ARI 410/510 Machine Learning** · Suleman Saddet, David Vargas, Valentina Bustamante
 
 This repository holds the dataset, the four trained models and the code that
-produced them for **Heat Refuge Lab**: a study of how suitable urban places
+produced them for **Heat Refuge Project**: a study of how suitable urban places
 *look* as refuges from extreme heat, judged only from street-level photos.
 
 - The web app and the user guide: [heat-refuge-web](https://github.com/valenbustamante/heat-refuge-web).
@@ -31,6 +31,8 @@ target:
 | --- | --- | --- | --- |
 | Measurements | 12 visual fractions per photo (saved, or measured by segmentation) | Balanced random forest | Soft visual Ridge |
 | Photo | the image, through a frozen ResNet50 | Distilled ResNet50 head | Soft spatial Ridge |
+
+**In the web app** ([heat-refuge-web](https://github.com/valenbustamante/heat-refuge-web)) the expected split always comes from Soft visual Ridge, the soft model with the lower JS divergence, so a photo gets the same split in both pathways; uploaded photos are measured by segmentation first. Only the single class depends on the pathway. Soft spatial Ridge is still trained and evaluated here, and `heat_refuge.predict` uses it for photos.
 
 The balanced random forest reuses the approach of our classmate **Mohammad
 Hassan** (his Phase 2b competition entry).

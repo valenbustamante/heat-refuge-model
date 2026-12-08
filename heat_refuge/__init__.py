@@ -1,1 +1,1 @@
-"""Heat Refuge Lab: perceived heat-refuge suitability from street-level photos."""
+"""Heat Refuge Project: perceived heat-refuge suitability from street-level photos."""
